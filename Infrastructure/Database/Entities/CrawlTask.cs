@@ -1,5 +1,4 @@
 using Common.Enums;
-using Infrastructure.Database.UrlEntity;
 
 namespace Infrastructure.Database.Entities;
 
