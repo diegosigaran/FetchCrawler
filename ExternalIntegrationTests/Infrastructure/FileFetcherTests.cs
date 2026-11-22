@@ -1,6 +1,6 @@
 using Infrastructure.Database;
 using TestCommon.Containers;
-using TestCommon.Fixtures;
+using TestCommon.Database;
 
 namespace ExternalIntegrationTests.Infrastructure;
 
@@ -12,7 +12,7 @@ public class FileFetcherTests : IClassFixture<AppDbContainer>
     public FileFetcherTests(AppDbContainer appDbContainer)
     {
 
-        _db = new TestDatabase(appDbContainer).Database;
+        _db = new TestDatabase(appDbContainer).DbContext;
 
     }
     
