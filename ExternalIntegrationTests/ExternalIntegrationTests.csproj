@@ -18,4 +18,8 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\TestCommon\TestCommon.csproj" />
+    </ItemGroup>
+
 </Project>
