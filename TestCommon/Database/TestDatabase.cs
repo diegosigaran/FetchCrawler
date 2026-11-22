@@ -2,13 +2,13 @@ using Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 using TestCommon.Containers;
 
-namespace TestCommon.Fixtures;
+namespace TestCommon.Database;
 
 public class TestDatabase
 {
 
     private AppDbContainer _dbContainer;
-    public AppDbContext Database;
+    public AppDbContext DbContext;
 
     public TestDatabase(AppDbContainer dbContainer)
     {
@@ -24,13 +24,16 @@ public class TestDatabase
         
         DbContextOptions<AppDbContext> options = optionsBuilder.Options;
         
-        Database = new AppDbContext(options);
+        DbContext = new AppDbContext(options);
+        
+        DbContext.Database.EnsureCreatedAsync();
+        DbContext.Database.MigrateAsync();
         
     }
 
     ~TestDatabase()
     { 
-        Database.DisposeAsync();
+        DbContext.DisposeAsync();
     }
 
 }
