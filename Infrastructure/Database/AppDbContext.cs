@@ -1,5 +1,4 @@
-using Infrastructure.Database.RobotsPermissionEntity;
-using Infrastructure.Database.UrlEntity;
+using Infrastructure.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Database;
