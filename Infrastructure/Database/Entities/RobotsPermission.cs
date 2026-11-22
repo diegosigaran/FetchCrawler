@@ -27,9 +27,7 @@ public class RobotPermissionConfiguration : IEntityTypeConfiguration<RobotsPermi
         entityBuilder.HasKey(x => x.RecordNumber);
 
         entityBuilder.Property(x => x.RecordNumber).UseIdentityByDefaultColumn();
-
-        entityBuilder.Property(x => x.Origin).HasColumnType("text");
-
+        
         entityBuilder
             .HasOne(permission => permission.Origin)
             .WithMany()
