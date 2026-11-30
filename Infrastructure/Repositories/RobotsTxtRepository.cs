@@ -4,12 +4,12 @@ using Robots.Txt.Parser;
 
 namespace Infrastructure.Repositories;
 
-public class FileRepository : IFileRepository
+public class RobotsTxtRepository : IFileRepository
 {
     
     private readonly RobotsClient _robotsClient;
 
-    public FileRepository()
+    public RobotsTxtRepository()
     {
         _robotsClient = new RobotsClient(new HttpClient());
     }
